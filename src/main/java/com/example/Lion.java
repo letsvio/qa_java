@@ -4,19 +4,22 @@ import java.util.List;
 
 public class Lion {
 
+    //Новое поле типа Feline для инъекции зависимости
+    protected final Feline feline;
+
     boolean hasMane;
 
-    public Lion(String sex) throws Exception {
+    public Lion(Feline feline, String sex) throws Exception {
         if ("Самец".equals(sex)) {
             hasMane = true;
         } else if ("Самка".equals(sex)) {
             hasMane = false;
         } else {
-            throw new Exception("Используйте допустимые значения пола животного - самей или самка");
+            throw new Exception("Используйте допустимые значения пола животного - самец или самка");
         }
-    }
 
-    Feline feline = new Feline();
+        this.feline = feline;
+    }
 
     public int getKittens() {
         return feline.getKittens();
